@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -17,7 +16,10 @@ const groups = [
   { name: 'Upper Primary', classes: ['P4', 'P5', 'P6'] },
   { name: 'Junior', classes: ['J1', 'J2', 'J3'] },
   { name: 'Secondary', classes: ['S1', 'S2'] },
-  { name: 'Teachers', classes: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'J1', 'J2', 'J3', 'S1', 'S2'] },
+  {
+    name: 'Teachers',
+    classes: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'J1', 'J2', 'J3', 'S1', 'S2'],
+  },
 ];
 
 const baseSubjects = [
@@ -31,7 +33,23 @@ const baseSubjects = [
   'Religion',
 ];
 
-const religionOptions = ['Buddhist', 'Christian', 'Muslim', 'Catholic'];
+const religionOptions = [
+  'Buddhist',
+  'Christian',
+  'Bahasa Indonesia',
+  'Catholic',
+];
+
+const primaryReligionLinks: Record<string, string> = {
+  Christian:
+    'https://ap.wps.com/cms/docs/d/cbPaeeIONsFxD6df?sa=601.1074&refer=copylink',
+  Catholic:
+    'https://ap.wps.com/cms/docs/d/cbPaeeIONsFxD6df?sa=601.1074&refer=copylink',
+  Buddhist:
+    'https://ap.wps.com/cms/docs/d/cbPaeki5TJLPBKBP?sa=601.1074&refer=copylink',
+  'Bahasa Indonesia':
+    'https://drive.google.com/file/d/12kST53tCeTg-eApc_TBVfZCs7UwGi5F0/view?usp=drivesdk',
+};
 
 const japanesePDF =
   'https://drive.google.com/file/d/1GCYoYIK37PE-LsxwWuWyNE2es3KijCMP/preview';
@@ -54,11 +72,16 @@ export default function Home() {
   const subjects = [
     ...baseSubjects,
     ...(selectedClass.startsWith('J') ? ['Graphic.D'] : []),
-    ...(selectedClass.startsWith('S') ? ['Graphic.D', 'Geography', 'Sociology'] : []),
+    ...(selectedClass.startsWith('S')
+      ? ['Graphic.D', 'Geography', 'Sociology']
+      : []),
   ];
 
   const totalSubjectPages = Math.ceil(subjects.length / 4);
-  const visibleSubjects = subjects.slice(subjectPage * 4, subjectPage * 4 + 4);
+  const visibleSubjects = subjects.slice(
+    subjectPage * 4,
+    subjectPage * 4 + 4
+  );
 
   function chooseGroup(group: string) {
     setSelectedGroup(group);
@@ -117,21 +140,19 @@ export default function Home() {
     }
   }
 
-  function openMathParts() {
-    setScreen('mathParts');
-  }
-
   const isJapanese = selectedSubject === 'Japanese';
+
   const isJ3Textbook =
     selectedClass === 'J3' &&
     selectedPart === '3A' &&
     selectedBookType === 'Textbook';
 
-  const readerTitle = selectedSubject === 'Religion'
-    ? selectedReligion
-    : selectedSubject === 'Math' && selectedPart
-      ? `Think! Mathematics ${selectedPart} — ${selectedBookType}`
-      : selectedSubject;
+  const readerTitle =
+    selectedSubject === 'Religion'
+      ? selectedReligion
+      : selectedSubject === 'Math' && selectedPart
+        ? `Think! Mathematics ${selectedPart} — ${selectedBookType}`
+        : selectedSubject;
 
   return (
     <main className="app">
@@ -380,7 +401,9 @@ export default function Home() {
           <>
             <section className="section">
               <h2>{selectedClass} Subjects</h2>
-              <p className="subtitle">Choose a subject to open your learning materials.</p>
+              <p className="subtitle">
+                Choose a subject to open your learning materials.
+              </p>
             </section>
             <div className="grid">
               {visibleSubjects.map(subject => (
@@ -516,6 +539,31 @@ export default function Home() {
                 >
                   Open Japanese PDF
                 </a>
+              </>
+            ) : selectedSubject === 'Religion' && selectedClass === 'P1' ? (
+              <>
+                <p>
+                  Primary 1 learning material. Choose a book to open it.
+                </p>
+                <div className="grid">
+                  {religionOptions.map(option => (
+                    <div className="page-box" key={option}>
+                      <h3>{option}</h3>
+                      <a
+                        className="link"
+                        href={primaryReligionLinks[option]}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Open {option} Book
+                      </a>
+                    </div>
+                  ))}
+                </div>
+                <div className="notice">
+                  Your textbook will open in a new tab. WPS Office or Google
+                  Drive may ask you to sign in or request access.
+                </div>
               </>
             ) : isJ3Textbook ? (
               <>
